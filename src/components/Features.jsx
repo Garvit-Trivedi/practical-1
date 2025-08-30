@@ -1,71 +1,54 @@
 import React from 'react';
-import { useTheme } from '../contexts/ThemeContext';
 import { 
-  Shield, 
-  Zap, 
-  Globe, 
-  Brain, 
-  Users, 
-  BarChart3,
-  Clock,
-  CheckCircle
+  Cpu, 
+  Database, 
+  Lock, 
+  MonitorSmartphone,
+  MapPin,
+  Globe,
+  Layers
 } from 'lucide-react';
+import Footer from './Footer';
 
 const Features = () => {
-  const { theme, getThemeClasses } = useTheme();
-  const themeClasses = getThemeClasses();
-
-  const currentFeatures = [
+  const currentImplementation = [
     {
-      icon: <Shield className="h-6 w-6" />,
-      title: "Real-time Fact Checking",
-      description: "Instantly verify URLs and text content with our advanced AI analysis engine.",
-      status: "available"
+      icon: <Cpu className="h-6 w-6" />, 
+      title: "Custom AI Model",
+      description: "Our MVP is powered by a dedicated AI model built specifically for accurate fact-checking in the chosen category.",
     },
     {
-      icon: <Zap className="h-6 w-6" />,
-      title: "Lightning Fast Results",
-      description: "Get comprehensive analysis results in under 3 seconds with 95% accuracy.",
-      status: "available"
+      icon: <Database className="h-6 w-6" />, 
+      title: "Secure Data Storage",
+      description: "We use our own database to store and manage verified information efficiently and reliably.",
     },
     {
-      icon: <Globe className="h-6 w-6" />,
-      title: "Multi-language Support",
-      description: "Fact-check content in over 50 languages with native language processing.",
-      status: "available"
+      icon: <Lock className="h-6 w-6" />, 
+      title: "Authentication System",
+      description: "User authentication ensures that only verified users can access and contribute to the platform.",
     },
     {
-      icon: <Brain className="h-6 w-6" />,
-      title: "AI-Powered Analysis",
-      description: "Advanced machine learning algorithms trained on millions of verified sources.",
-      status: "available"
+      icon: <MonitorSmartphone className="h-6 w-6" />, 
+      title: "Interactive User Interface",
+      description: "A simple, user-friendly interface designed to help users fact-check content quickly and easily.",
     }
   ];
 
-  const upcomingFeatures = [
+  const scopeAndFuture = [
     {
-      icon: <Users className="h-6 w-6" />,
-      title: "Community Verification",
-      description: "Crowd-sourced fact checking with verified community contributors.",
-      status: "coming-soon"
+      icon: <MapPin className="h-6 w-6" />, 
+      title: "India-Specific MVP",
+      description: "Currently focused only on India and a specific category to test and validate the model effectively.",
     },
     {
-      icon: <BarChart3 className="h-6 w-6" />,
-      title: "Detailed Analytics",
-      description: "Comprehensive reports on misinformation patterns and source credibility.",
-      status: "coming-soon"
+      icon: <Globe className="h-6 w-6" />, 
+      title: "Future Global Expansion",
+      description: "Planned scale-up to include global regions and multiple categories for broader misinformation detection.",
     },
     {
-      icon: <Clock className="h-6 w-6" />,
-      title: "Historical Tracking",
-      description: "Track how information evolves over time and detect manipulation.",
-      status: "coming-soon"
-    },
-    {
-      icon: <CheckCircle className="h-6 w-6" />,
-      title: "API Integration",
-      description: "Integrate Cyberli's fact-checking capabilities into your applications.",
-      status: "coming-soon"
+      icon: <Layers className="h-6 w-6" />, 
+      title: "Category Growth",
+      description: "Beyond the initial category, the system will evolve to cover diverse domains and misinformation types.",
     }
   ];
 
@@ -74,70 +57,54 @@ const Features = () => {
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="text-center mb-16">
-          <h1 className={`text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r ${theme === 'blue' ? 'from-blue-600 to-indigo-600' : 'from-orange-600 to-red-600'} bg-clip-text text-transparent`}>
-            Powerful Features
+          <h1 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+            MVP Implementation
           </h1>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Discover the comprehensive tools and capabilities that make Cyberli 
-            the most trusted fact-checking platform available today.
+            Learn how our minimum viable product is structured today and where we plan to take it in the future.
           </p>
         </div>
 
-        {/* Current Features */}
+        {/* Current Implementation */}
         <section className="mb-16">
           <div className="flex items-center mb-8">
             <div className="w-3 h-3 bg-green-500 rounded-full mr-3"></div>
-            <h2 className="text-2xl font-bold text-gray-900">Available Now</h2>
+            <h2 className="text-2xl font-bold text-gray-900">Current MVP Build</h2>
           </div>
-          
           <div className="grid md:grid-cols-2 gap-8">
-            {currentFeatures.map((feature, index) => (
-              <div key={index} className={`bg-white rounded-2xl p-8 shadow-lg border ${themeClasses.border} hover:shadow-xl transition-shadow duration-300`}>
+            {currentImplementation.map((item, index) => (
+              <div key={index} className="bg-white rounded-2xl p-8 shadow-lg border border-gray-200 hover:shadow-xl transition-shadow duration-300">
                 <div className="flex items-start mb-4">
                   <div className="w-12 h-12 bg-gradient-to-r from-green-400 to-emerald-500 rounded-xl flex items-center justify-center text-white mr-4">
-                    {feature.icon}
+                    {item.icon}
                   </div>
                   <div className="flex-1">
-                    <h3 className="text-xl font-semibold text-gray-900 mb-2">{feature.title}</h3>
-                    <p className="text-gray-600 leading-relaxed">{feature.description}</p>
+                    <h3 className="text-xl font-semibold text-gray-900 mb-2">{item.title}</h3>
+                    <p className="text-gray-600 leading-relaxed">{item.description}</p>
                   </div>
-                </div>
-                <div className="flex items-center text-green-600 text-sm font-medium">
-                  <CheckCircle className="h-4 w-4 mr-1" />
-                  Live & Ready
                 </div>
               </div>
             ))}
           </div>
         </section>
 
-        {/* Upcoming Features */}
+        {/* Scope & Future */}
         <section className="mb-16">
           <div className="flex items-center mb-8">
-            <div className="w-3 h-3 bg-orange-500 rounded-full mr-3"></div>
-            <h2 className="text-2xl font-bold text-gray-900">Coming Soon</h2>
+            <div className="w-3 h-3 bg-blue-500 rounded-full mr-3"></div>
+            <h2 className="text-2xl font-bold text-gray-900">Scope & Future Vision</h2>
           </div>
-          
           <div className="grid md:grid-cols-2 gap-8">
-            {upcomingFeatures.map((feature, index) => (
-              <div key={index} className={`bg-white rounded-2xl p-8 shadow-lg border ${themeClasses.border} hover:shadow-xl transition-shadow duration-300 relative overflow-hidden`}>
+            {scopeAndFuture.map((item, index) => (
+              <div key={index} className="bg-white rounded-2xl p-8 shadow-lg border border-gray-200 hover:shadow-xl transition-shadow duration-300">
                 <div className="flex items-start mb-4">
-                  <div className={`w-12 h-12 ${theme === 'blue' ? 'bg-gradient-to-r from-blue-400 to-indigo-500' : 'bg-gradient-to-r from-orange-400 to-red-500'} rounded-xl flex items-center justify-center text-white mr-4`}>
-                    {feature.icon}
+                  <div className="w-12 h-12 bg-gradient-to-r from-blue-400 to-indigo-500 rounded-xl flex items-center justify-center text-white mr-4">
+                    {item.icon}
                   </div>
                   <div className="flex-1">
-                    <h3 className="text-xl font-semibold text-gray-900 mb-2">{feature.title}</h3>
-                    <p className="text-gray-600 leading-relaxed">{feature.description}</p>
+                    <h3 className="text-xl font-semibold text-gray-900 mb-2">{item.title}</h3>
+                    <p className="text-gray-600 leading-relaxed">{item.description}</p>
                   </div>
-                </div>
-                <div className={`flex items-center ${themeClasses.primary} text-sm font-medium`}>
-                  <Clock className="h-4 w-4 mr-1" />
-                  In Development
-                </div>
-                <div className="absolute top-4 right-4">
-                  <span className={`${theme === 'blue' ? 'bg-blue-100 text-blue-700' : 'bg-orange-100 text-orange-700'} px-2 py-1 rounded-full text-xs font-medium`}>
-                    Soon
-                  </span>
                 </div>
               </div>
             ))}
@@ -145,16 +112,17 @@ const Features = () => {
         </section>
 
         {/* CTA Section */}
-        <section className={`${themeClasses.gradient} rounded-3xl p-12 text-white text-center`}>
-          <h2 className="text-3xl font-bold mb-4">Ready to Start Fact-Checking?</h2>
-          <p className={`text-lg mb-6 ${theme === 'blue' ? 'text-blue-100' : 'text-orange-100'}`}>
-            Join thousands of users who trust Cyberli to verify information and fight misinformation.
+        <section className="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-3xl p-12 text-white text-center">
+          <h2 className="text-3xl font-bold mb-4">Be Part of Our Journey</h2>
+          <p className="text-lg mb-6 text-blue-100">
+            We’re starting small but aiming big — join us as we expand Cyberli’s capabilities beyond the MVP.
           </p>
-          <button className={`bg-white ${themeClasses.primary} px-8 py-3 rounded-xl font-semibold ${theme === 'blue' ? 'hover:bg-blue-50' : 'hover:bg-orange-50'} transition-colors`}>
-            Get Started Free
+          <button className="bg-white text-blue-600 px-8 py-3 rounded-xl font-semibold hover:bg-blue-50 transition-colors">
+            Get Early Access
           </button>
         </section>
       </div>
+      <Footer />
     </div>
   );
 };

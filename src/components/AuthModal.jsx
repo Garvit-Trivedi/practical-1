@@ -1,10 +1,7 @@
 import React, { useState } from 'react';
 import { X, Mail, Lock, User, Shield } from 'lucide-react';
-import { useTheme } from '../contexts/ThemeContext';
 
 const AuthModal = ({ onClose, onAuthSuccess }) => {
-  const { theme, getThemeClasses } = useTheme();
-  const themeClasses = getThemeClasses();
   const [isLogin, setIsLogin] = useState(true);
   const [formData, setFormData] = useState({
     name: '',
@@ -40,7 +37,7 @@ const AuthModal = ({ onClose, onAuthSuccess }) => {
         </button>
 
         <div className="text-center mb-8">
-          <div className={`inline-flex items-center justify-center w-12 h-12 ${themeClasses.gradient} rounded-xl mb-4`}>
+          <div className="inline-flex items-center justify-center w-12 h-12 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-xl mb-4">
             <Shield className="h-6 w-6 text-white" />
           </div>
           <h2 className="text-2xl font-bold text-gray-900 mb-2">
@@ -61,7 +58,7 @@ const AuthModal = ({ onClose, onAuthSuccess }) => {
                 placeholder="Full Name"
                 value={formData.name}
                 onChange={handleInputChange}
-                className={`w-full pl-10 pr-4 py-3 border border-gray-200 rounded-lg focus:ring-2 ${theme === 'blue' ? 'focus:ring-blue-500 focus:border-blue-500' : 'focus:ring-orange-500 focus:border-orange-500'} outline-none transition-all`}
+                className="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all"
                 required
               />
             </div>
@@ -75,7 +72,7 @@ const AuthModal = ({ onClose, onAuthSuccess }) => {
               placeholder="Email Address"
               value={formData.email}
               onChange={handleInputChange}
-              className={`w-full pl-10 pr-4 py-3 border border-gray-200 rounded-lg focus:ring-2 ${theme === 'blue' ? 'focus:ring-blue-500 focus:border-blue-500' : 'focus:ring-orange-500 focus:border-orange-500'} outline-none transition-all`}
+              className="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all"
               required
             />
           </div>
@@ -88,14 +85,14 @@ const AuthModal = ({ onClose, onAuthSuccess }) => {
               placeholder="Password"
               value={formData.password}
               onChange={handleInputChange}
-              className={`w-full pl-10 pr-4 py-3 border border-gray-200 rounded-lg focus:ring-2 ${theme === 'blue' ? 'focus:ring-blue-500 focus:border-blue-500' : 'focus:ring-orange-500 focus:border-orange-500'} outline-none transition-all`}
+              className="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all"
               required
             />
           </div>
 
           <button
             type="submit"
-            className={`w-full ${themeClasses.gradient} ${themeClasses.gradientHover} text-white py-3 rounded-lg font-semibold hover:shadow-lg transform hover:scale-[1.02] transition-all duration-200`}
+            className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white py-3 rounded-lg font-semibold hover:shadow-lg transform hover:scale-[1.02] transition-all duration-200"
           >
             {isLogin ? 'Sign In' : 'Create Account'}
           </button>
@@ -106,7 +103,7 @@ const AuthModal = ({ onClose, onAuthSuccess }) => {
             {isLogin ? "Don't have an account? " : "Already have an account? "}
             <button
               onClick={() => setIsLogin(!isLogin)}
-              className={`${themeClasses.primary} ${theme === 'blue' ? 'hover:text-blue-700' : 'hover:text-orange-700'} font-semibold`}
+              className="text-blue-600 hover:text-blue-700 font-semibold"
             >
               {isLogin ? 'Sign up' : 'Sign in'}
             </button>
